@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-t="meta.titre">Marcelin Gaus Tagne Ziada, électronique et systèmes embarqués</title>
+  <meta name="description" data-t-content="meta.description" content="Étudiant en Master 1 EEEA SiVOS à l’Université de Rennes. Drone agricole, robot à vision embarquée, capteurs et interfaces. Je recherche un stage de 4 mois à partir du 26 avril 2027.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://githubziada.github.io/">
+  <meta property="og:title" content="Marcelin Gaus Tagne Ziada, électronique et systèmes embarqués">
+  <meta property="og:description" content="Drone agricole, robot à vision embarquée, capteurs et interfaces. Stage de 4 mois à partir du 26 avril 2027.">
+  <meta property="og:image" content="https://githubziada.github.io/images/partage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <!-- Active les animations seulement si JavaScript fonctionne : sans lui, tout reste visible. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body class="en-haut">
+<!-- Le français est écrit ici. Chaque texte porte une clé data-t ; l'anglais est dans textes/en.js, avec les mêmes clés. -->
+<a class="evitement" href="#contenu" data-t="evitement">Aller au contenu</a>
+
+<svg class="reserve" aria-hidden="true" width="0" height="0">
+  <!-- Le logo MZ : un seul trait continu, le M devient le Z, comme un signal. -->
+  <defs>
+    <linearGradient id="degrade" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="96" y2="4"><stop offset="0" class="teinte-1"/><stop offset=".55" class="teinte-2"/><stop offset="1" class="teinte-3"/></linearGradient>
+  </defs>
+  <symbol id="logo-mz" viewBox="3 3 94 58"><path stroke="url(#degrade)" d="M10 54V22C10 8 25 6 30 18L35 31C37 37 43 37 45 31L50 18C52.5 12 56 10 62 10H88L62 54H90"/></symbol>
+</svg>
+
+<header class="barre">
+  <nav class="barre-contenu" aria-label="Navigation principale" data-t-label="nav.label">
+    <a class="marque" href="#accueil" aria-label="Marcelin Tagne Ziada, haut de page" data-t-label="nav.haut">
+      <svg class="logo"><use href="#logo-mz"/></svg><span class="barre-nom">Marcelin Tagne Ziada</span>
+    </a>
+    <ul>
+      <li class="large"><a href="#savoir" data-t="nav.savoir">Savoir-faire</a></li>
+      <li class="large"><a href="#projets" data-t="nav.projets">Projets</a></li>
+      <li class="large"><a href="#parcours" data-t="nav.parcours">Parcours</a></li>
+      <li><a href="#contact" data-t="nav.contact">Contact</a></li>
+      <li class="si-js"><button type="button" id="langue" lang="en" aria-label="Read this page in English">EN</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenu">
+
+  <!-- ACCUEIL -->
+  <section class="accueil" id="accueil">
+    <div class="cadre">
+      <h1>Marcelin Gaus Tagne Ziada</h1>
+      <p class="accroche" data-t="accueil.accroche">L’électronique, au&nbsp;service de&nbsp;l’humain.</p>
+      <p class="chapeau" data-t="accueil.chapeau">Étudiant en Master 1 SiVOS à l’Université de Rennes, je conçois des systèmes électroniques qui mesurent, communiquent et agissent. Je recherche un stage du 26&nbsp;avril au 29&nbsp;août&nbsp;2027.</p>
+      <p class="actions">
+        <a class="bouton" href="#projets" data-t="accueil.voir">Voir mes projets</a>
+        <a class="bouton discret" href="#contact" data-t="accueil.contact">Me contacter</a>
+      </p>
+    </div>
+    <figure class="scene">
+      <div class="scene-image">
+        <img src="images/accueil-3d.webp" width="1280" height="400" alt="Un capteur à ultrasons, une carte électronique et un bras robotisé reliés par un signal" data-t-alt="accueil.scene">
+        <canvas id="scene" aria-hidden="true"></canvas>
+      </div>
+      <figcaption>
+        <span data-t="accueil.legende">Le capteur mesure, la carte filtre, le robot agit.</span>
+        <button type="button" id="figer" class="si-js"><span class="si-anime" data-t="figer.arreter">Arrêter les animations</span><span class="si-fige" data-t="figer.relancer">Relancer les animations</span></button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- CE QUE JE SAIS FAIRE -->
+  <section class="savoir" id="savoir" aria-labelledby="titre-savoir">
+    <div class="cadre large">
+      <div class="apropos">
+        <img class="portrait apparait" src="images/portrait.webp" width="660" height="825" alt="Portrait de Marcelin Gaus Tagne Ziada" data-t-alt="apropos.photo">
+        <div>
+          <h2 id="titre-savoir" class="apparait" data-t="savoir.titre">Je pars d’un besoin et je vais jusqu’au système qui&nbsp;fonctionne.</h2>
+          <p class="apparait" data-t="savoir.texte">Concevoir, souder, programmer, tester. C’est ce que je peux apporter à votre équipe en robotique, en électronique embarquée ou en traitement du signal.</p>
+        </div>
+      </div>
+      <div class="grille">
+        <article class="carte apparait">
+          <div class="photo film">
+            <video src="videos/drone-vol.mp4" poster="images/drone-vol.webp" width="340" height="256" muted loop playsinline controls preload="none" aria-label="Vidéo : le drone à six moteurs vole au-dessus de l’herbe" data-t-label="savoir1.video"></video>
+            <button type="button" class="pause si-js" hidden><span class="lecteur"></span></button>
+          </div>
+          <div class="carte-texte">
+            <h3 data-t="savoir1.titre">Concevoir un système complet</h3>
+            <p data-t="savoir1.texte">Choisir les composants, concevoir et souder la carte, régler le contrôleur, tester sur le terrain. Et coordonner l’équipe qui le construit.</p>
+            <p class="lien"><a href="#drone" data-t="savoir1.lien">Voir le drone agricole</a></p>
+          </div>
+        </article>
+        <article class="carte apparait">
+          <div class="photo film">
+            <video src="videos/robot.mp4" poster="images/robot.webp" width="352" height="264" muted loop playsinline controls preload="none" aria-label="Vidéo : Marcelin pilote un petit robot jaune à roues avec son téléphone" data-t-label="savoir2.video"></video>
+            <button type="button" class="pause si-js" hidden><span class="lecteur"></span></button>
+          </div>
+          <div class="carte-texte">
+            <h3 data-t="savoir2.titre">Programmer un robot</h3>
+            <p data-t="savoir2.texte">Lire des capteurs, commander des moteurs, piloter à distance et transmettre la vidéo. Sur Arduino et ESP32.</p>
+            <p class="lien"><a href="#robot" data-t="savoir2.lien">Voir le robot</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section class="projets" id="projets" aria-labelledby="titre-projets">
+    <div class="cadre large">
+      <h2 id="titre-projets" class="apparait" data-t="projets.titre">Électronique et robotique</h2>
+
+      <article class="vedette apparait" id="drone">
+        <div class="photo"><img src="images/drone.webp" width="1129" height="700" loading="lazy" alt="Le drone à six moteurs posé dans l’herbe, avec son réservoir blanc et ses buses d’arrosage" data-t-alt="drone.photo"></div>
+        <div class="vedette-texte">
+          <div>
+            <p class="date">Douala, 2024</p>
+            <h3 data-t="drone.titre">Drone agricole d’arrosage</h3>
+            <p data-t="drone.role" class="role">Chef de projet, DUT GEII, IUT de Douala</p>
+          </div>
+          <div>
+            <p data-t="drone.texte1">Un hexacoptère qui arrose une culture en vol. J’ai coordonné l’équipe, choisi et intégré les composants, paramétré le contrôleur de vol DJI Naza-M Lite, puis conçu et soudé la carte qui commande l’arrosage depuis la télécommande.</p>
+            <p data-t="drone.texte2">Les premiers essais ont échoué. Nous avons revu la configuration et testé étape par étape, jusqu’à ce qu’il vole.</p>
+          </div>
+        </div>
+        <dl class="chiffres">
+          <div><dt data-t="drone.c1">étudiants dans l’équipe</dt><dd>12</dd></div>
+          <div><dt data-t="drone.c2">vols d’essai réussis, environ</dt><dd>10</dd></div>
+          <div><dt data-t="drone.c3">d’autonomie, environ</dt><dd>25&nbsp;min</dd></div>
+        </dl>
+      </article>
+
+      <div class="grille">
+        <article class="carte apparait">
+          <div class="photo double">
+            <img src="images/chaine-ecran.webp" width="419" height="548" loading="lazy" alt="Marcelin programme l’interface sur un ordinateur, à côté de l’écran de supervision" data-t-alt="ihm.photo1">
+            <img src="images/chaine-machine.webp" width="382" height="500" loading="lazy" alt="Marcelin, casque et gilet de sécurité, présente la machine d’embouteillage" data-t-alt="ihm.photo2">
+          </div>
+          <div class="carte-texte">
+            <p class="date">Douala, 2024-2025</p>
+            <h3 data-t="ihm.titre">Supervision d’une chaîne d’embouteillage</h3>
+            <p class="role" data-t="ihm.role">Responsable de l’interface, Licence GEII, IUT de Douala</p>
+            <p data-t="ihm.texte">L’écran de contrôle d’une chaîne réalisée par une quarantaine d’étudiants&nbsp;: marche et arrêt, comptage, niveau de remplissage, alarmes. Développé en binôme, en Python sur Raspberry Pi, et démontré devant le jury.</p>
+          </div>
+        </article>
+
+        <article class="carte apparait">
+          <div class="photo double">
+            <img src="images/radar-avant.webp" width="520" height="680" loading="lazy" alt="Le radar vu de face : une tête en bois avec son capteur à ultrasons" data-t-alt="radar.photo1">
+            <img src="images/radar-arriere.webp" width="520" height="680" loading="lazy" alt="Le radar vu de l’arrière, avec son écran et son interrupteur" data-t-alt="radar.photo2">
+          </div>
+          <div class="carte-texte">
+            <p class="date">Douala, 2024</p>
+            <h3 data-t="radar.titre">Radar à ultrasons</h3>
+            <p class="role" data-t="radar.role">Projet personnel</p>
+            <p data-t="radar.texte">Sa tête balaie la zone et l’écran OLED affiche les obstacles, jusqu’à 15&nbsp;cm environ. Un capteur HC-SR04, un servomoteur et une Arduino, dans un boîtier que j’ai dessiné sous Fusion 360 et découpé au laser.</p>
+          </div>
+        </article>
+
+        <article class="carte apparait" id="robot">
+          <div class="photo double">
+            <img src="images/robot-pilotage.webp" width="300" height="395" loading="lazy" alt="Marcelin pilote le robot avec son téléphone" data-t-alt="robot.photo1">
+            <img src="images/robot-detail.webp" width="210" height="277" loading="lazy" alt="Le petit robot jaune à deux roues, vu de près" data-t-alt="robot.photo2">
+          </div>
+          <div class="carte-texte">
+            <p class="date">Douala, 2023</p>
+            <h3 data-t="robot.titre">Robot à vision embarquée</h3>
+            <p class="role" data-t="robot.role">Stage chez DEVIA Technology</p>
+            <p data-t="robot.texte">Un robot sur base Arduino, piloté au smartphone en Bluetooth. Son ESP32-CAM diffuse la vidéo en direct sur une page web.</p>
+          </div>
+        </article>
+
+        <article class="carte apparait">
+          <div class="photo"><img src="images/maison.webp" width="1080" height="810" loading="lazy" alt="La maquette de maison éclairée de l’intérieur, son volet noir entrouvert" data-t-alt="pluie.photo"></div>
+          <div class="carte-texte">
+            <p class="date">Douala, 2023</p>
+            <h3 data-t="pluie.titre">Maison à détection de pluie</h3>
+            <p class="role" data-t="pluie.role">Projet personnel</p>
+            <p data-t="pluie.texte">Une maquette qui ferme son volet quand il pleut. Un capteur de pluie lu par une Arduino Uno déclenche un servomoteur, une alarme sonore et des voyants d’état.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sous-titre apparait" data-t="master.titre">Cette année, en master</h3>
+      <div class="lignes">
+        <article class="apparait">
+          <div>
+            <p class="date">Rennes, 2026</p>
+            <h4 data-t="lora.titre">Liaison LoRaWAN</h4>
+          </div>
+          <div>
+            <p data-t="lora.texte">Un nœud Pycom connecté à un serveur réseau, avec l’analyse des données qui remontent. En parallèle, une chaîne de transmission numérique simulée en bande de base.</p>
+            <p class="outils" data-t="lora.outils">Pycom, LoRaWAN, MATLAB</p>
+          </div>
+        </article>
+        <article class="apparait">
+          <div>
+            <p class="date">Rennes, 2026</p>
+            <h4>PowerGridStudent</h4>
+          </div>
+          <div>
+            <p data-t="powergrid.texte">Un projet mené à trois. Ma part&nbsp;: le module réseau, avec la validation du réseau et de la distribution, et l’affichage. Le travail passe par des branches et des relectures sur GitHub.</p>
+            <p class="outils" data-t="powergrid.outils">Python, tests unitaires, Git</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUMAIN ET MACHINE -->
+  <section class="logiciels" id="logiciels" aria-labelledby="titre-logiciels">
+    <div class="cadre large">
+      <div class="intro">
+        <h2 id="titre-logiciels" class="apparait" data-t="logiciels.titre">Faire dialoguer l’humain et la&nbsp;machine</h2>
+        <p class="apparait" data-t="logiciels.texte">Une machine n’est vraiment utile que si la personne qui la pilote comprend ce qu’elle fait. J’explore cette idée avec le geste et la voix.</p>
+      </div>
+      <article class="carte cote apparait">
+          <div class="photo film">
+            <video src="videos/mz-brain.mp4" poster="images/mz-brain.webp" width="704" height="528" muted loop playsinline controls preload="none" aria-label="Démonstration filmée : deux mains pincent l’air devant l’écran pour tourner et agrandir le cerveau en 3D" data-t-label="brain.video"></video>
+            <button type="button" class="pause si-js" hidden><span class="lecteur"></span></button>
+          </div>
+          <div class="carte-texte">
+            <p class="date">Rennes, 2026</p>
+            <h3>MZ-BRAIN</h3>
+            <p class="role" data-t="brain.outils">TypeScript, Three.js, MediaPipe</p>
+            <p data-t="brain.texte">Mes notes deviennent un cerveau en 3D que je manipule à la main, devant une simple webcam. Je pince pour le faire tourner, à deux mains pour zoomer.</p>
+          </div>
+        </article>
+      <div class="lignes">
+        <article class="apparait">
+          <div>
+            <p class="date">Rennes, 2026</p>
+            <h3>MZ-JARVIS</h3>
+          </div>
+          <div>
+            <p data-t="jarvis.texte">Un assistant vocal pour Windows. Il attend son mot-clé, écoute, répond à voix haute et agit sur l’ordinateur&nbsp;: ouvrir un dossier, lancer un site, piloter la musique.</p>
+            <p class="outils" data-t="jarvis.outils">Python, reconnaissance et synthèse vocales, agent IA</p>
+          </div>
+        </article>
+      </div>
+      <p class="note apparait" data-t="logiciels.note">L’IA est un outil parmi d’autres dans mon atelier. Ces deux projets et ce site sont développés avec Claude Code&nbsp;: je définis le besoin, je valide chaque étape et je décide.</p>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section class="parcours" id="parcours" aria-labelledby="titre-parcours">
+    <div class="cadre large">
+      <h2 id="titre-parcours" class="apparait" data-t="parcours.titre">Parcours</h2>
+      <div class="colonnes">
+        <div>
+          <h3 class="apparait" data-t="parcours.experience">Expérience</h3>
+          <ol>
+            <li class="apparait"><p class="date" data-t="exp1.date">Juin 2025 à juillet 2026</p><h4 data-t="exp1.titre">Encadrant de stagiaires (temps partiel)</h4><p>DEVIA Technology, Douala</p><p class="detail" data-t="exp1.texte">Un poste proposé par l’entreprise deux ans après mon stage. Une vingtaine d’étudiants de première année encadrés avec un professionnel, sur des projets de domotique, d’Arduino et de capteurs. Tous ont abouti. Une dizaine de travaux pratiques créés.</p></li>
+            <li class="apparait"><p class="date" data-t="exp2.date">Janvier à mars 2024</p><h4 data-t="exp2.titre">Stagiaire en installations solaires</h4><p>Enermag and Engineering Services, Douala</p><p class="detail" data-t="exp2.texte">Participation au dimensionnement, au câblage et à la mise en service de trois installations autonomes d’une dizaine de panneaux.</p></li>
+            <li class="apparait"><p class="date" data-t="exp3.date">Juin à août 2023</p><h4 data-t="exp3.titre">Stagiaire en électronique embarquée</h4><p>DEVIA Technology, Douala</p><p class="detail" data-t="exp3.texte">Conception du robot à vision embarquée présenté plus haut.</p></li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="apparait" data-t="parcours.formation">Formation</h3>
+          <ol>
+            <li class="apparait"><p class="date" data-t="for1.date">Depuis 2026</p><h4 data-t="for1.titre">Master 1 EEEA, parcours Signal, Vision, Ondes, Systèmes (SiVOS)</h4><p data-t="for1.lieu">Université de Rennes, ISTIC</p></li>
+            <li class="apparait"><p class="date" data-t="for2.date">2025 à 2026</p><h4 data-t="for2.titre">Cycle ingénieur, réseaux et télécommunications (1 an)</h4><p data-t="for2.lieu">ENSP de Douala</p></li>
+            <li class="apparait"><p class="date" data-t="for3.date">2024 à 2025</p><h4 data-t="for3.titre">Licence de technologie GEII</h4><p data-t="for3.lieu">IUT de Douala</p></li>
+            <li class="apparait"><p class="date" data-t="for4.date">2022 à 2024</p><h4 data-t="for4.titre">DUT Génie électrique et informatique industrielle (GEII)</h4><p data-t="for4.lieu">IUT de Douala</p></li>
+            <li class="apparait"><p class="date">2022</p><h4 data-t="for5.titre">Baccalauréat technique F2 Électronique, mention Assez bien</h4><p data-t="for5.lieu">Lycée technique d’Ekounou, Yaoundé</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section class="competences" id="competences" aria-labelledby="titre-competences">
+    <div class="cadre large">
+      <h2 id="titre-competences" class="apparait" data-t="competences.titre">Compétences</h2>
+      <dl class="liste-competences">
+        <div class="apparait"><dt data-t="comp1.titre">Électronique</dt><dd data-t="comp1.texte">Analogique et numérique, conception et soudure de cartes (traversants et CMS), mesures à l’oscilloscope</dd></div>
+        <div class="apparait"><dt data-t="comp2.titre">CAO et simulation</dt><dd>KiCad, Proteus, LTspice, EasyEDA, Wokwi, Fusion 360</dd></div>
+        <div class="apparait"><dt data-t="comp3.titre">Embarqué</dt><dd data-t="comp3.texte">ESP32, Raspberry Pi, Arduino, Pycom, contrôleurs de vol, capteurs, servomoteurs</dd></div>
+        <div class="apparait"><dt data-t="comp4.titre">Communications</dt><dd data-t="comp4.texte">LoRa et LoRaWAN, Wi-Fi, Bluetooth, liaison radio</dd></div>
+        <div class="apparait"><dt data-t="comp5.titre">Programmation</dt><dd data-t="comp5.texte">Python, C, C++ (en progression), MATLAB, Simulink, HTML, Git, Linux</dd></div>
+        <div class="apparait"><dt data-t="comp6.titre">IA et automatisation</dt><dd data-t="comp6.texte">Conception d’agents spécialisés, tâches planifiées, Claude Code</dd></div>
+        <div class="apparait"><dt data-t="comp7.titre">Langues</dt><dd data-t="comp7.texte">Français (langue maternelle), anglais A2 avec un objectif B2 en juin 2027</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="titre-contact">
+    <div class="cadre large">
+      <div class="invitation">
+        <div class="intro">
+        <h2 id="titre-contact" class="apparait" data-t="contact.titre">Un stage à proposer&nbsp;? Parlons-en.</h2>
+        <p class="apparait" data-t="contact.texte">Je suis disponible du 26&nbsp;avril au 29&nbsp;août&nbsp;2027, sous convention avec l’Université de Rennes.</p>
+      </div>
+        <img class="portrait apparait" src="images/contact.webp" width="435" height="544" loading="lazy" alt="Marcelin en veste et cravate, lunettes de protection sur le visage" data-t-alt="contact.photo">
+      </div>
+      <ul class="moyens">
+        <li class="apparait"><a href="mailto:marcelin-gaus.tagne-ziada@etudiant.univ-rennes.fr"><span data-t="contact.email">E-mail</span><strong>marcelin-gaus.tagne-ziada<wbr>@etudiant.univ-rennes.fr</strong></a></li>
+        <li class="apparait"><a href="https://www.linkedin.com/in/marcelinziada" rel="me"><span>LinkedIn</span><strong>marcelinziada</strong></a></li>
+        <li class="apparait"><a href="https://github.com/GitHubZiada" rel="me"><span>GitHub</span><strong>GitHubZiada</strong></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre large">
+    <svg class="logo" aria-hidden="true"><use href="#logo-mz"/></svg>
+    <p data-t="pied.texte">Marcelin Gaus Tagne Ziada, Rennes, 2026. Sans cookie ni mesure d’audience.</p>
+  </div>
+</footer>
+</body>
+</html>
