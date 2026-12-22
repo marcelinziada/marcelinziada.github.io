@@ -14,14 +14,13 @@ function animer(toile, dessiner) {
   const actualiser = () => {
     cancelAnimationFrame(boucle);
     if (reduit.matches) { dessiner(0); return; } // image fixe
-    if (!visible || document.hidden || racine.classList.contains('fige')) return;
+    if (!visible || document.hidden) return;
     precedent = performance.now();
     boucle = requestAnimationFrame(image);
   };
   new IntersectionObserver(([entree]) => { visible = entree.isIntersecting; actualiser(); }).observe(toile);
   document.addEventListener('visibilitychange', actualiser);
   reduit.addEventListener('change', actualiser);
-  racine.addEventListener('figer', actualiser);
 }
 
 // 1. APPARITION AU DÉFILEMENT
@@ -46,18 +45,12 @@ addEventListener('load', async () => {
   if (navigator.connection?.saveData) return;
   const toile = document.getElementById('scene');
   try {
-    const { creerScene } = await import('./scene.js');
+    const { creerScene } = await import('./scene.js?v=2');
     animer(toile, creerScene(toile));
     toile.classList.add('prete');
   } catch (erreur) {
     console.info('Scène 3D indisponible, image fixe conservée.', erreur);
   }
-});
-
-// Le bouton sous la scène arrête ou relance la scène 3D et les vidéos (chaque vidéo a aussi son bouton).
-document.getElementById('figer').addEventListener('click', () => {
-  racine.classList.toggle('fige');
-  racine.dispatchEvent(new Event('figer'));
 });
 
 // 4. LES VIDÉOS : elles jouent seulement à l'écran, et un bouton permet d'arrêter chacune.
@@ -80,7 +73,6 @@ document.querySelectorAll('.film').forEach((cadre) => {
   film.addEventListener('play', etat);
   film.addEventListener('pause', etat);
   bouton.addEventListener('click', () => { voulue = film.paused; actualiser(); });
-  racine.addEventListener('figer', () => { voulue = !racine.classList.contains('fige'); actualiser(); });
   new IntersectionObserver(([entree]) => { visible = entree.isIntersecting; actualiser(); }, { threshold: 0.3 }).observe(film);
   new MutationObserver(etat).observe(racine, { attributeFilter: ['lang'] });
   etat();
@@ -123,7 +115,7 @@ document.querySelectorAll('.film').forEach((cadre) => {
   function choisir(langue) {
     if (langue === 'fr' || window.TEXTES_EN) { appliquer(langue); return; }
     const fichier = document.createElement('script');
-    fichier.src = 'textes/en.js';
+    fichier.src = 'textes/en.js?v=2';
     fichier.onload = () => appliquer('en');
     fichier.onerror = () => fichier.remove(); // la page reste en français, un nouveau clic réessaie
     document.head.append(fichier);

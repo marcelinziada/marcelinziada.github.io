@@ -312,7 +312,7 @@ export function creerScene(toile) {
 
   const camera = new T.PerspectiveCamera(22, 1, 1, 80);
   const regard = new T.Vector3(), cible = new T.Vector3(), souris = new T.Vector2(), douce = new T.Vector2();
-  let temps = 1.4, distance = 20;
+  let temps = 1.4, distance = 20, cote = 0, hauteurVue = 0.24;
   const propre = (x) => Math.sin(x * 2.6 - temps * 2.1) * 0.3 + Math.sin(x * 1.1 - temps * 1.1) * 0.12;
   const bruit = (x) => (Math.sin(x * 31 + temps * 8) + Math.sin(x * 47 - temps * 11) + Math.sin(x * 19 + temps * 5)) * 0.075;
 
@@ -325,7 +325,7 @@ export function creerScene(toile) {
     m.voyant.emissiveIntensity = 0.6 + Math.max(0, mesure) * 9;
     cible.set(1.95 + douce.x * 0.45 + Math.sin(temps * 0.55) * 0.2, 1.3 + mesure * 1.2 - douce.y * 0.3, 0.65 + Math.sin(temps * 0.4) * 0.2);
     robot.viser(cible);
-    camera.position.set(regard.x + douce.x * 0.9, 1.35 + distance * 0.24 - douce.y * 0.35, distance * 0.97);
+    camera.position.set(regard.x + Math.sin(cote) * distance * 0.97 + douce.x * 0.9, 1.35 + distance * hauteurVue - douce.y * 0.35, Math.cos(cote) * distance * 0.97);
     camera.lookAt(regard);
     rendu.render(scene, camera);
   }
@@ -337,11 +337,12 @@ export function creerScene(toile) {
     rendu.setSize(l, h, false);
     camera.aspect = l / h;
     camera.updateProjectionMatrix();
-    // Écran large : toute la chaîne. Téléphone : on se rapproche de la carte et du robot.
-    const large = camera.aspect > 2;
-    const largeur = large ? 11.9 : 7.6, hauteur = 3.95, demi = Math.tan(camera.fov * Math.PI / 360);
-    distance = Math.max(largeur / (2 * demi * camera.aspect), hauteur / (2 * demi));
-    regard.set(large ? -0.45 : 1.75, 1.42, 0);
+    // Écran large : la chaîne vue de face. Téléphone : vue de trois quarts, pour que tout tienne en largeur.
+    const large = camera.aspect > 2, demi = Math.tan(camera.fov * Math.PI / 360);
+    cote = large ? 0 : 0.72;
+    hauteurVue = large ? 0.24 : 0.5;
+    distance = Math.max((large ? 11.9 : 10.2) / (2 * demi * camera.aspect), (large ? 3.95 : 7) / (2 * demi));
+    regard.set(large ? -0.45 : 0.05, large ? 1.42 : 1.1, 0);
     dessiner(0);
   }
   new ResizeObserver(ajuster).observe(toile);

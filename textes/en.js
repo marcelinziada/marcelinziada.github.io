@@ -11,13 +11,10 @@ window.TEXTES_EN = {
   'nav.contact': 'Contact',
 
   'accueil.accroche': 'Electronics that serves&nbsp;people.',
-  'accueil.chapeau': 'I am a first-year Master’s student at the University of Rennes, designing electronic systems that measure, communicate and act. I am looking for an internship from 26&nbsp;April to 29&nbsp;August&nbsp;2027.',
+  'accueil.chapeau': 'I am a first-year Master’s student at the University of Rennes, designing electronic systems that measure, communicate and act. I am looking for an internship from 26&nbsp;April to 29&nbsp;August&nbsp;2027, anywhere in mainland France.',
   'accueil.voir': 'See my projects',
   'accueil.contact': 'Get in touch',
   'accueil.scene': 'An ultrasonic sensor, a circuit board and a robotic arm linked by a signal',
-  'accueil.legende': 'The sensor measures, the board filters, the robot acts.',
-  'figer.arreter': 'Stop animations',
-  'figer.relancer': 'Restart animations',
 
   'savoir.titre': 'I start from a need and work until the system&nbsp;runs.',
   'savoir.texte': 'Design, solder, program, test. That is what I can bring to your team in robotics, embedded electronics or signal processing.',
@@ -120,7 +117,8 @@ window.TEXTES_EN = {
 
   'contact.photo': 'Marcelin in a jacket and tie, wearing safety glasses',
   'contact.titre': 'Have an internship in mind? Let’s talk.',
-  'contact.texte': 'I am available from 26&nbsp;April to 29&nbsp;August&nbsp;2027, under an internship agreement with the University of Rennes.',
+  'contact.texte': 'I am available from 26&nbsp;April to 29&nbsp;August&nbsp;2027, under an internship agreement with the University of Rennes. I can relocate anywhere in mainland France.',
+  'contact.tel': 'Phone',
   'contact.email': 'Email',
   'pied.texte': 'Marcelin Gaus Tagne Ziada, Rennes, 2026. No cookies, no tracking.',
 };
